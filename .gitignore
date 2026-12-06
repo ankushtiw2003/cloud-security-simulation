@@ -1,0 +1,37 @@
+# Python virtual environment
+venv/
+.env/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Generated database
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+
+# Uploaded and generated files
+uploads/*
+encrypted_files/*
+decrypted_files/*
+keys/*
+
+# Keep empty folders in Git
+!uploads/.gitkeep
+!encrypted_files/.gitkeep
+!decrypted_files/.gitkeep
+!keys/.gitkeep
+
+# Generated reports and logs
+reports/*
+logs/*
+*.log
+
+# macOS files
+.DS_Store
+
+# Test artifacts
+.coverage
+.pytest_cache/
