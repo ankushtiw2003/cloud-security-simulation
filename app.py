@@ -1,5 +1,6 @@
 # Cloud Security Simulation — Updated app.py
-
+import webbrowser
+from threading import Timer
 from flask import (
     Flask,
     request,
@@ -845,16 +846,31 @@ def file_too_large(error):
     return "File is too large. Maximum size is 50 MB.", 413
 
 
+
 # ==========================================
 # START APPLICATION
 # ==========================================
 
 if __name__ == "__main__":
 
+    HOST = "127.0.0.1"
+    PORT = 5001
+
+    URL = f"http://{HOST}:{PORT}"
+
     print("Starting Cloud Security Simulation...")
+    print(f"Website: {URL}")
+    print(f"Dashboard: {URL}/dashboard")
+
+    # Automatically open website in browser
+    Timer(
+        1.5,
+        lambda: webbrowser.open(URL)
+    ).start()
 
     app.run(
         debug=True,
-        host="127.0.0.1",
-        port=5000
+        host=HOST,
+        port=PORT,
+        use_reloader=False
     )
